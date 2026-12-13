@@ -1,0 +1,79 @@
+---
+deploymentMode: Monolithic
+
+loki:
+  auth_enabled: false
+
+  commonConfig:
+    replication_factor: 1
+
+# Конфигурация схемы хранения данных
+  storage:
+    type: filesystem
+  schemaConfig:
+    configs:
+      - from: "2026-01-01"
+        store: tsdb
+        object_store: filesystem
+        schema: v13
+        index:
+          prefix: loki_index_
+          period: 24h
+
+# Глобальные ограничения Локи
+  limits_config:
+    retention_period: 48h
+
+  compactor:
+    working_directory: /var/loki/compactor
+    retention_enabled: true
+    delete_request_store: filesystem
+
+singleBinary:
+  replicas: 1
+
+  nodeSelector:
+    kubernetes.io/hostname: k3s-master
+
+  resources:
+    requests:
+      cpu: 100m
+      memory: 256Mi
+    limits:
+      memory: 512Mi
+
+  persistence:
+    enabled: true
+    storageClass: local-path
+    size: 3Gi
+
+# Отключаем распределённый режим
+read:
+  replicas: 0
+
+write:
+  replicas: 0
+
+backend:
+  replicas: 0
+
+# Отключаем внешнее кеширование
+chunksCache:
+  enabled: false
+
+resultsCache:
+  enabled: false
+
+# Отключаем вспомогательные компоненты
+gateway:
+  enabled: false
+
+lokiCanary:
+  enabled: false
+
+test:
+  enabled: false
+
+sidecar:
+  rules:
+    enabled: false
