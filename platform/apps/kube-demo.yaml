@@ -1,0 +1,35 @@
+---
+apiVersion: argoproj.io/v1alpha1
+kind: ApplicationSet
+metadata:
+  name: kube-demo
+  namespace: argocd
+spec:
+  goTemplate: true
+  goTemplateOptions:
+    - missingkey=error
+
+  generators:
+    - list:
+        elements:
+          - env: dev
+          - env: stage
+          - env: prod
+
+  template:
+    metadata:
+      name: 'kube-demo-{{.env}}'
+    spec:
+      destination:
+        server: https://kubernetes.default.svc
+        namespace: '{{.env}}'
+      project: default
+      source:
+        repoURL: https://github.com/ITroyas/gitops.git
+        targetRevision: main
+        path: 'apps/kube-demo/overlays/{{.env}}'
+
+      syncPolicy:
+        automated:
+          prune: true
+          selfHeal: true
