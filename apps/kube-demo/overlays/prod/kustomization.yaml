@@ -7,3 +7,7 @@ namespace: prod
 resources:
   - ../../base
   - ingress.yaml
+
+images:
+  - name: ghcr.io/itroyas/app
+    newTag: "4fe237e1ae25adaf6cb37ae19bb6c397d65c4957"
