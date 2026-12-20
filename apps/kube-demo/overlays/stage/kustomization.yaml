@@ -6,3 +6,4 @@ namespace: stage
 
 resources:
   - ../../base
+  - ingress.yaml
