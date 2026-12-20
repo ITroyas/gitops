@@ -1,0 +1,15 @@
+---
+apiVersion: monitoring.coreos.com/v1
+kind: ServiceMonitor
+metadata:
+  name: kube-demo
+  labels:
+    release: monitoring
+spec:
+  selector:
+    matchLabels:
+      app: kube-demo
+  endpoints:
+    - port: http
+      path: /metrics
+      interval: 30s
