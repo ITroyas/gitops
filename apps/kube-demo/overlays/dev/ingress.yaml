@@ -1,0 +1,24 @@
+---
+apiVersion: networking.k8s.io/v1
+kind: Ingress
+metadata:
+  name: kube-demo
+spec:
+  ingressClassName: traefik
+  rules:
+    - host: dev.51.250.82.105.sslip.io
+      http:
+        paths:
+          - path: /
+            pathType: Exact
+            backend: &app
+              service:
+                name: kube-demo
+                port:
+                  number: 80
+          - path: /static
+            pathType: Prefix
+            backend: *app
+          - path: /api/info
+            pathType: Exact
+            backend: *app

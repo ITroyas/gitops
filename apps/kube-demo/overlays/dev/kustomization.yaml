@@ -6,3 +6,4 @@ namespace: dev
 
 resources:
   - ../../base
+  - ingress.yaml
