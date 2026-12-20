@@ -10,4 +10,4 @@ resources:
 
 images:
   - name: ghcr.io/itroyas/app
-    newTag: "4fe237e1ae25adaf6cb37ae19bb6c397d65c4957"
+    newTag: "25a4f3659bf45ba6b6b694434b5d392d2db0e48c"
